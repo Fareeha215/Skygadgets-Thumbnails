@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyGadgets Pro - Ultimate Thumbnail Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px 0;
+            border-bottom: 3px solid #00D9FF;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00D9FF 0%, #7B68EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #B0E0E6;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr 280px;
+            gap: 20px;
+        }
+
+        .panel {
+            background: rgba(15, 32, 39, 0.9);
+            border: 2px solid #00D9FF;
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+            backdrop-filter: blur(10px);
+            height: fit-content;
+        }
+
+        .panel h3 {
+            color: #00D9FF;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #00D9FF;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .label-description {
+            font-size: 0.7rem;
+            color: #B0E0E6;
+            font-weight: 400;
+            text-transform: none;
+            margin-top: 2px;
+        }
+
+        input[type="text"], input[type="file"], input[type="color"], select {
+            width: 100%;
+            padding: 8px;
+            font-size: 0.85rem;
+            border: 2px solid #00D9FF;
+            border-radius: 6px;
+            background: rgba(32, 58, 67, 0.8);
+            color: #ffffff;
+            transition: all 0.3s;
+        }
+
+        input[type="color"] {
+            height: 40px;
+            cursor: pointer;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #7B68EE;
+        }
+
+        input[type="file"] {
+            padding: 5px;
+            font-size: 0.75rem;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: linear-gradient(135deg, #00D9FF 0%, #7B68EE 100%);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .template-option {
+            border: 2px solid #00D9FF;
+            border-radius: 6px;
+            padding: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(32, 58, 67, 0.5);
+            text-align: center;
+        }
+
+        .template-option:hover {
+            border-color: #7B68EE;
+            transform: scale(1.05);
+        }
+
+        .template-option.selected {
+            border-color: #FFD700;
+            background: rgba(123, 104, 238, 0.3);
+        }
+
+        .template-preview {
+            width: 100%;
+            height: 50px;
+            background: #1a1a1a;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .template-name {
+            font-size: 0.7rem;
+            color: #B0E0E6;
+            font-weight: 600;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #00D9FF 0%, #7B68EE 100%);
+            color: #ffffff;
+            box-shadow: 0 3px 15px rgba(0, 217, 255, 0.3);
+            margin-top: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(123, 104, 238, 0.5);
+        }
+
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        .add-elements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .editor-container {
+            background: rgba(15, 32, 39, 0.8);
+            border: 2px solid #00D9FF;
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            background: #000000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px;
+        }
+
+        #mainCanvas {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .edit-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .edit-overlay.active {
+            pointer-events: all;
+        }
+
+        .draggable-item {
+            position: absolute;
+            border: 2px dashed #00D9FF;
+            cursor: move;
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .draggable-item:hover {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .draggable-item.selected {
+            border-color: #FFD700;
+            border-style: solid;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .resize-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            border: 2px solid #000;
+            border-radius: 50%;
+        }
+
+        .resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+        .resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
+        .resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
+        .resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
+
+        .item-label {
+            position: absolute;
+            top: -22px;
+            left: 0;
+            background: rgba(0, 0, 0, 0.9);
+            color: #FFD700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .layer-item {
+            background: rgba(32, 58, 67, 0.6);
+            border: 1px solid #00D9FF;
+            border-radius: 6px;
+            padding: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .layer-item:hover {
+            background: rgba(44, 83, 100, 0.8);
+        }
+
+        .layer-item.selected {
+            border-color: #FFD700;
+            background: rgba(123, 104, 238, 0.3);
+        }
+
+        .layer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .layer-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #00D9FF;
+        }
+
+        .layer-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .layer-btn {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            font-size: 0.7rem;
+            margin: 0;
+        }
+
+        .layer-props {
+            font-size: 0.7rem;
+            color: #B0E0E6;
+        }
+
+        .download-section {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-download {
+            flex: 1;
+            padding: 12px;
+        }
+
+        @media (max-width: 1400px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SkyGadgets Pro Ultimate</h1>
+            <p class="subtitle">Full-Featured Thumbnail Editor</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Panel -->
+            <div class="panel">
+                <h3>📝 Setup</h3>
+                
+                <div class="form-group">
+                    <label>Template</label>
+                    <div class="template-grid">
+                        <div class="template-option selected" onclick="selectTemplate('hero')" data-template="hero">
+                            <div class="template-preview">👤</div>
+                            <div class="template-name">Hero</div>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate('split')" data-template="split">
+                            <div class="template-preview">⚡</div>
+                            <div class="template-name">Split</div>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate('product')" data-template="product">
+                            <div class="template-preview">📱</div>
+                            <div class="template-name">Product</div>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate('review')" data-template="review">
+                            <div class="template-preview">⭐</div>
+                            <div class="template-name">Review</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Background Color</label>
+                    <input type="color" id="bgColor" value="#ff6b6b">
+                </div>
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="videoTitle" placeholder="iPhone 16 REVIEW" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label>Product</label>
+                    <input type="text" id="productName" placeholder="iPhone 16 Pro" maxlength="30">
+                </div>
+
+                <div class="form-group">
+                    <label>Your Photo</label>
+                    <input type="file" id="personImage" accept="image/*" onchange="loadImage(this, 'person')">
+                </div>
+
+                <div class="form-group">
+                    <label>Product Photo</label>
+                    <input type="file" id="productImage" accept="image/*" onchange="loadImage(this, 'product')">
+                </div>
+
+                <div class="form-group">
+                    <label>Logo</label>
+                    <input type="file" id="logoImage" accept="image/*" onchange="loadImage(this, 'logo')">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="logoWhiteBg" checked>
+                        <label for="logoWhiteBg" style="text-transform: none; font-size: 0.75rem;">White background</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Platform</label>
+                    <select id="platform">
+                        <option value="youtube">YouTube (1280x720)</option>
+                        <option value="instagram_reel">Instagram Reel (1080x1920)</option>
+                        <option value="instagram_feed">Instagram Feed (1080x1080)</option>
+                        <option value="tiktok">TikTok (1080x1920)</option>
+                    </select>
+                </div>
+
+                <button onclick="generateThumbnail()">🎨 Generate</button>
+                <button onclick="toggleEditMode()" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                    ✏️ <span id="editModeText">Edit Mode</span>
+                </button>
+            </div>
+
+            <!-- Center -->
+            <div class="editor-container">
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <canvas id="mainCanvas"></canvas>
+                    <div class="edit-overlay" id="editOverlay"></div>
+                </div>
+
+                <div class="download-section">
+                    <button class="btn-download" onclick="downloadThumbnail()">⬇ Download</button>
+                    <button class="btn-download" onclick="resetCanvas()" style="background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);">🔄 Reset</button>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="panel">
+                <h3>➕ Add Elements</h3>
+                
+                <div class="add-elements-grid">
+                    <button class="btn-small" onclick="addTextElement()">📝 Text</button>
+                    <button class="btn-small" onclick="addElement('arrow')">➡️ Arrow</button>
+                    <button class="btn-small" onclick="addElement('circle')">⭕ Circle</button>
+                    <button class="btn-small" onclick="addElement('rectangle')">⬜ Box</button>
+                    <button class="btn-small" onclick="addElement('star')">⭐ Star</button>
+                </div>
+
+                <div id="textControls" style="display: none; margin-top: 12px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                    <h3 style="margin-bottom: 8px;">✏️ Edit Text</h3>
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem;">Text Content</label>
+                        <input type="text" id="textContent" placeholder="Type text..." style="font-size: 0.8rem; padding: 6px;">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem;">Font Size</label>
+                        <input type="range" id="textSize" min="30" max="200" value="80" oninput="updateSelectedText()">
+                        <span class="range-value" id="textSizeValue">80px</span>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem;">Text Color</label>
+                        <input type="color" id="textColor" value="#FFD700" onchange="updateSelectedText()">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.75rem;">Stroke Color</label>
+                        <input type="color" id="textStroke" value="#000000" onchange="updateSelectedText()">
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="textBold" checked onchange="updateSelectedText()">
+                        <label for="textBold" style="text-transform: none; font-size: 0.75rem;">Bold</label>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px;">🎨 Layers</h3>
+                
+                <div id="layersList">
+                    <p style="color: #B0E0E6; font-size: 0.75rem; text-align: center; padding: 15px;">
+                        Generate first, then layers appear here
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PLATFORMS = {
+            youtube: { width: 1280, height: 720 },
+            instagram_reel: { width: 1080, height: 1920 },
+            instagram_feed: { width: 1080, height: 1080 },
+            tiktok: { width: 1080, height: 1920 }
+        };
+
+        let selectedTemplate = 'hero';
+        let personImg = null;
+        let productImg = null;
+        let logoImg = null;
+        let editMode = false;
+        let layers = [];
+        let canvasScale = 1;
+        let backgroundCanvas = null;
+        let selectedTextLayer = null;
+
+        function selectTemplate(template) {
+            selectedTemplate = template;
+            document.querySelectorAll('.template-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelector(`[data-template="${template}"]`).classList.add('selected');
+        }
+
+        function loadImage(input, type) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        if (type === 'person') personImg = img;
+                        else if (type === 'product') productImg = img;
+                        else if (type === 'logo') logoImg = img;
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function generateThumbnail() {
+            const title = document.getElementById('videoTitle').value.trim();
+            const product = document.getElementById('productName').value.trim();
+            const platform = document.getElementById('platform').value;
+            const bgColor = document.getElementById('bgColor').value;
+
+            if (!title || !product) {
+                alert('Please fill in Title and Product!');
+                return;
+            }
+
+            const size = PLATFORMS[platform];
+            const canvas = document.getElementById('mainCanvas');
+            canvas.width = size.width;
+            canvas.height = size.height;
+
+            // Create background canvas
+            backgroundCanvas = document.createElement('canvas');
+            backgroundCanvas.width = size.width;
+            backgroundCanvas.height = size.height;
+
+            layers = [];
+
+            // Draw background only (text, shapes, gradients)
+            drawBackground(title, product, size, bgColor);
+
+            // Add layers for draggable elements
+            addImageLayers(size);
+
+            // Draw everything
+            redrawCanvas();
+
+            updateCanvasScale();
+            updateLayersList();
+            
+            if (editMode) {
+                renderEditOverlay();
+            }
+        }
+
+        function drawBackground(title, product, size, bgColor) {
+            const ctx = backgroundCanvas.getContext('2d');
+
+            // Background gradient
+            const bgGrad = ctx.createRadialGradient(size.width/2, size.height/2, 0, size.width/2, size.height/2, size.width);
+            bgGrad.addColorStop(0, bgColor);
+            bgGrad.addColorStop(0.5, adjustColor(bgColor, -30));
+            bgGrad.addColorStop(1, adjustColor(bgColor, -60));
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, size.width, size.height);
+
+            // Title
+            const fontSize = size.height * 0.13;
+            ctx.font = `900 ${fontSize}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
+            ctx.lineWidth = fontSize * 0.08;
+            ctx.strokeText(title.toUpperCase(), size.width / 2, size.height * 0.15);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(title.toUpperCase(), size.width / 2, size.height * 0.15);
+        }
+
+        function adjustColor(color, amount) {
+            const num = parseInt(color.slice(1), 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+        }
+
+        function addImageLayers(size) {
+            const logoWhiteBg = document.getElementById('logoWhiteBg').checked;
+
+            // Person
+            if (personImg) {
+                const personH = size.height * 0.75;
+                const personW = personH * (personImg.width / personImg.height);
+                const personX = (size.width - personW) / 2;
+                const personY = size.height * 0.2;
+                
+                layers.push({
+                    id: 'person_' + Date.now(),
+                    name: 'Your Photo',
+                    type: 'image',
+                    x: personX,
+                    y: personY,
+                    width: personW,
+                    height: personH,
+                    image: personImg,
+                    visible: true
+                });
+            }
+
+            // Product
+            if (productImg) {
+                const prodSize = size.height * 0.28;
+                const prodX = size.width * 0.05;
+                const prodY = size.height - prodSize - 40;
+                
+                layers.push({
+                    id: 'product_' + Date.now(),
+                    name: 'Product',
+                    type: 'image',
+                    x: prodX,
+                    y: prodY,
+                    width: prodSize,
+                    height: prodSize,
+                    image: productImg,
+                    visible: true
+                });
+            }
+
+            // Logo
+            if (logoImg) {
+                const logoSize = size.height * 0.12;
+                const logoX = size.width - logoSize - 50;
+                const logoY = 50;
+                
+                layers.push({
+                    id: 'logo_' + Date.now(),
+                    name: 'Logo',
+                    type: 'image',
+                    x: logoX,
+                    y: logoY,
+                    width: logoSize,
+                    height: logoSize,
+                    image: logoImg,
+                    whiteBg: logoWhiteBg,
+                    visible: true
+                });
+            }
+        }
+
+        function addElement(type) {
+            const canvas = document.getElementById('mainCanvas');
+            if (!canvas.width) {
+                alert('Generate a thumbnail first!');
+                return;
+            }
+
+            const size = 150;
+            const x = (canvas.width - size) / 2;
+            const y = (canvas.height - size) / 2;
+
+            layers.push({
+                id: type + '_' + Date.now(),
+                name: type.charAt(0).toUpperCase() + type.slice(1),
+                type: type,
+                x: x,
+                y: y,
+                width: size,
+                height: size,
+                color: '#FFD700',
+                visible: true
+            });
+
+            redrawCanvas();
+            updateLayersList();
+            if (editMode) renderEditOverlay();
+        }
+
+        function addTextElement() {
+            const canvas = document.getElementById('mainCanvas');
+            if (!canvas.width) {
+                alert('Generate a thumbnail first!');
+                return;
+            }
+
+            const textContent = prompt('Enter text:', 'NEW!');
+            if (!textContent) return;
+
+            const fontSize = 80;
+            const x = canvas.width * 0.25;
+            const y = canvas.height * 0.4;
+
+            const newLayer = {
+                id: 'text_' + Date.now(),
+                name: 'Text',
+                type: 'text',
+                x: x,
+                y: y,
+                width: 300,
+                height: fontSize * 1.5,
+                text: textContent,
+                fontSize: fontSize,
+                color: '#FFD700',
+                strokeColor: '#000000',
+                bold: true,
+                visible: true
+            };
+
+            layers.push(newLayer);
+
+            redrawCanvas();
+            updateLayersList();
+            if (editMode) renderEditOverlay();
+
+            // Auto-select for editing
+            selectTextLayer(newLayer);
+        }
+
+        function selectTextLayer(layer) {
+            selectedTextLayer = layer;
+            document.getElementById('textControls').style.display = 'block';
+            document.getElementById('textContent').value = layer.text;
+            document.getElementById('textSize').value = layer.fontSize;
+            document.getElementById('textSizeValue').textContent = layer.fontSize + 'px';
+            document.getElementById('textColor').value = layer.color;
+            document.getElementById('textStroke').value = layer.strokeColor;
+            document.getElementById('textBold').checked = layer.bold;
+
+            // Update text content on input
+            const textInput = document.getElementById('textContent');
+            textInput.oninput = function() {
+                if (selectedTextLayer) {
+                    selectedTextLayer.text = this.value;
+                    redrawCanvas();
+                }
+            };
+        }
+
+        function updateSelectedText() {
+            if (!selectedTextLayer) return;
+
+            selectedTextLayer.fontSize = parseInt(document.getElementById('textSize').value);
+            selectedTextLayer.color = document.getElementById('textColor').value;
+            selectedTextLayer.strokeColor = document.getElementById('textStroke').value;
+            selectedTextLayer.bold = document.getElementById('textBold').checked;
+            selectedTextLayer.height = selectedTextLayer.fontSize * 1.5;
+
+            document.getElementById('textSizeValue').textContent = selectedTextLayer.fontSize + 'px';
+
+            redrawCanvas();
+            if (editMode) renderEditOverlay();
+        }
+
+        function redrawCanvas() {
+            const canvas = document.getElementById('mainCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Clear
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw background (static)
+            if (backgroundCanvas) {
+                ctx.drawImage(backgroundCanvas, 0, 0);
+            }
+
+            // Draw all layers
+            layers.forEach(layer => {
+                if (!layer.visible) return;
+
+                ctx.save();
+
+                if (layer.type === 'image') {
+                    // White background for logo if enabled
+                    if (layer.whiteBg && layer.name === 'Logo') {
+                        ctx.fillStyle = '#FFFFFF';
+                        const padding = 10;
+                        ctx.fillRect(layer.x - padding, layer.y - padding, 
+                                    layer.width + padding * 2, layer.height + padding * 2);
+                    }
+                    ctx.drawImage(layer.image, layer.x, layer.y, layer.width, layer.height);
+                } else if (layer.type === 'arrow') {
+                    ctx.fillStyle = layer.color;
+                    ctx.strokeStyle = '#000000';
+                    ctx.lineWidth = 3;
+                    
+                    // Arrow shape
+                    const w = layer.width;
+                    const h = layer.height / 3;
+                    const x = layer.x;
+                    const y = layer.y + (layer.height - h) / 2;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(x, y + h / 2);
+                    ctx.lineTo(x + w * 0.7, y + h / 2);
+                    ctx.lineTo(x + w * 0.7, y);
+                    ctx.lineTo(x + w, y + h / 2);
+                    ctx.lineTo(x + w * 0.7, y + h);
+                    ctx.lineTo(x + w * 0.7, y + h / 2);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (layer.type === 'circle') {
+                    ctx.strokeStyle = layer.color;
+                    ctx.lineWidth = 8;
+                    ctx.beginPath();
+                    ctx.arc(layer.x + layer.width / 2, layer.y + layer.height / 2, 
+                           layer.width / 2, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else if (layer.type === 'rectangle') {
+                    ctx.strokeStyle = layer.color;
+                    ctx.lineWidth = 8;
+                    ctx.strokeRect(layer.x, layer.y, layer.width, layer.height);
+                } else if (layer.type === 'star') {
+                    ctx.fillStyle = layer.color;
+                    ctx.strokeStyle = '#000000';
+                    ctx.lineWidth = 3;
+                    
+                    const cx = layer.x + layer.width / 2;
+                    const cy = layer.y + layer.height / 2;
+                    const r = layer.width / 2;
+                    
+                    ctx.font = `${r * 2}px Arial`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.strokeText('★', cx, cy);
+                    ctx.fillText('★', cx, cy);
+                } else if (layer.type === 'text') {
+                    const fontWeight = layer.bold ? '900' : 'normal';
+                    ctx.font = `${fontWeight} ${layer.fontSize}px Arial`;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'top';
+                    
+                    // Stroke (outline)
+                    ctx.strokeStyle = layer.strokeColor;
+                    ctx.lineWidth = layer.fontSize * 0.08;
+                    ctx.strokeText(layer.text, layer.x, layer.y);
+                    
+                    // Fill
+                    ctx.fillStyle = layer.color;
+                    ctx.fillText(layer.text, layer.x, layer.y);
+                }
+
+                ctx.restore();
+            });
+        }
+
+        function updateCanvasScale() {
+            const canvas = document.getElementById('mainCanvas');
+            const wrapper = document.getElementById('canvasWrapper');
+            canvasScale = wrapper.clientWidth / canvas.width;
+        }
+
+        function toggleEditMode() {
+            editMode = !editMode;
+            const overlay = document.getElementById('editOverlay');
+            const editText = document.getElementById('editModeText');
+            
+            if (editMode) {
+                overlay.classList.add('active');
+                editText.textContent = 'Exit Edit';
+                renderEditOverlay();
+            } else {
+                overlay.classList.remove('active');
+                overlay.innerHTML = '';
+                editText.textContent = 'Edit Mode';
+            }
+        }
+
+        function renderEditOverlay() {
+            if (!editMode) return;
+            
+            const overlay = document.getElementById('editOverlay');
+            overlay.innerHTML = '';
+
+            layers.forEach(layer => {
+                if (!layer.visible) return;
+
+                const item = document.createElement('div');
+                item.className = 'draggable-item';
+                item.style.left = (layer.x * canvasScale) + 'px';
+                item.style.top = (layer.y * canvasScale) + 'px';
+                item.style.width = (layer.width * canvasScale) + 'px';
+                item.style.height = (layer.height * canvasScale) + 'px';
+                item.dataset.layerId = layer.id;
+
+                const label = document.createElement('div');
+                label.className = 'item-label';
+                label.textContent = layer.name;
+                item.appendChild(label);
+
+                ['nw', 'ne', 'sw', 'se'].forEach(pos => {
+                    const handle = document.createElement('div');
+                    handle.className = `resize-handle ${pos}`;
+                    handle.dataset.handle = pos;
+                    item.appendChild(handle);
+                });
+
+                item.addEventListener('mousedown', startDrag);
+                overlay.appendChild(item);
+            });
+        }
+
+        let dragData = null;
+
+        function startDrag(e) {
+            if (e.target.classList.contains('resize-handle')) {
+                startResize(e);
+                return;
+            }
+
+            const item = e.currentTarget;
+            const layerId = item.dataset.layerId;
+            const layer = layers.find(l => l.id === layerId);
+
+            document.querySelectorAll('.draggable-item').forEach(el => el.classList.remove('selected'));
+            item.classList.add('selected');
+            selectLayerInList(layerId);
+
+            dragData = {
+                item: item,
+                layer: layer,
+                startX: e.clientX,
+                startY: e.clientY,
+                initialX: layer.x,
+                initialY: layer.y
+            };
+
+            document.addEventListener('mousemove', doDrag);
+            document.addEventListener('mouseup', endDrag);
+            e.preventDefault();
+        }
+
+        function doDrag(e) {
+            if (!dragData) return;
+
+            const dx = (e.clientX - dragData.startX) / canvasScale;
+            const dy = (e.clientY - dragData.startY) / canvasScale;
+
+            dragData.layer.x = dragData.initialX + dx;
+            dragData.layer.y = dragData.initialY + dy;
+
+            dragData.item.style.left = (dragData.layer.x * canvasScale) + 'px';
+            dragData.item.style.top = (dragData.layer.y * canvasScale) + 'px';
+
+            redrawCanvas();
+        }
+
+        function endDrag() {
+            dragData = null;
+            document.removeEventListener('mousemove', doDrag);
+            document.removeEventListener('mouseup', endDrag);
+        }
+
+        let resizeData = null;
+
+        function startResize(e) {
+            const handle = e.target;
+            const item = handle.parentElement;
+            const layerId = item.dataset.layerId;
+            const layer = layers.find(l => l.id === layerId);
+
+            resizeData = {
+                item: item,
+                layer: layer,
+                handle: handle.dataset.handle,
+                startX: e.clientX,
+                startY: e.clientY,
+                initialX: layer.x,
+                initialY: layer.y,
+                initialWidth: layer.width,
+                initialHeight: layer.height
+            };
+
+            document.addEventListener('mousemove', doResize);
+            document.addEventListener('mouseup', endResize);
+            e.stopPropagation();
+            e.preventDefault();
+        }
+
+        function doResize(e) {
+            if (!resizeData) return;
+
+            const dx = (e.clientX - resizeData.startX) / canvasScale;
+            const dy = (e.clientY - resizeData.startY) / canvasScale;
+            const handle = resizeData.handle;
+
+            if (handle.includes('e')) {
+                resizeData.layer.width = Math.max(50, resizeData.initialWidth + dx);
+            }
+            if (handle.includes('w')) {
+                const newWidth = Math.max(50, resizeData.initialWidth - dx);
+                resizeData.layer.x = resizeData.initialX + (resizeData.initialWidth - newWidth);
+                resizeData.layer.width = newWidth;
+            }
+            if (handle.includes('s')) {
+                resizeData.layer.height = Math.max(50, resizeData.initialHeight + dy);
+            }
+            if (handle.includes('n')) {
+                const newHeight = Math.max(50, resizeData.initialHeight - dy);
+                resizeData.layer.y = resizeData.initialY + (resizeData.initialHeight - newHeight);
+                resizeData.layer.height = newHeight;
+            }
+
+            resizeData.item.style.left = (resizeData.layer.x * canvasScale) + 'px';
+            resizeData.item.style.top = (resizeData.layer.y * canvasScale) + 'px';
+            resizeData.item.style.width = (resizeData.layer.width * canvasScale) + 'px';
+            resizeData.item.style.height = (resizeData.layer.height * canvasScale) + 'px';
+
+            redrawCanvas();
+        }
+
+        function endResize() {
+            resizeData = null;
+            document.removeEventListener('mousemove', doResize);
+            document.removeEventListener('mouseup', endResize);
+        }
+
+        function updateLayersList() {
+            const list = document.getElementById('layersList');
+            list.innerHTML = '';
+
+            if (layers.length === 0) {
+                list.innerHTML = '<p style="color: #B0E0E6; font-size: 0.75rem; text-align: center; padding: 15px;">No layers</p>';
+                return;
+            }
+
+            layers.forEach(layer => {
+                const item = document.createElement('div');
+                item.className = 'layer-item';
+                item.dataset.layerId = layer.id;
+
+                const header = document.createElement('div');
+                header.className = 'layer-header';
+
+                const name = document.createElement('div');
+                name.className = 'layer-name';
+                name.textContent = layer.name;
+
+                const controls = document.createElement('div');
+                controls.className = 'layer-controls';
+
+                const visBtn = document.createElement('button');
+                visBtn.className = 'layer-btn';
+                visBtn.textContent = layer.visible ? '👁' : '🚫';
+                visBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    toggleLayerVisibility(layer.id);
+                };
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'layer-btn';
+                delBtn.textContent = '🗑';
+                delBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deleteLayer(layer.id);
+                };
+
+                controls.appendChild(visBtn);
+                controls.appendChild(delBtn);
+                header.appendChild(name);
+                header.appendChild(controls);
+
+                const props = document.createElement('div');
+                props.className = 'layer-props';
+                if (layer.type === 'text') {
+                    props.textContent = `"${layer.text}" - ${layer.fontSize}px`;
+                } else {
+                    props.textContent = `${Math.round(layer.width)}×${Math.round(layer.height)}px`;
+                }
+
+                item.appendChild(header);
+                item.appendChild(props);
+                item.onclick = () => selectLayerInList(layer.id);
+
+                list.appendChild(item);
+            });
+        }
+
+        function selectLayerInList(layerId) {
+            document.querySelectorAll('.layer-item').forEach(el => el.classList.remove('selected'));
+            const item = document.querySelector(`[data-layer-id="${layerId}"]`);
+            if (item) item.classList.add('selected');
+
+            // If it's a text layer, show text controls
+            const layer = layers.find(l => l.id === layerId);
+            if (layer && layer.type === 'text') {
+                selectTextLayer(layer);
+            } else {
+                document.getElementById('textControls').style.display = 'none';
+                selectedTextLayer = null;
+            }
+        }
+
+        function toggleLayerVisibility(layerId) {
+            const layer = layers.find(l => l.id === layerId);
+            if (layer) {
+                layer.visible = !layer.visible;
+                redrawCanvas();
+                updateLayersList();
+                if (editMode) renderEditOverlay();
+            }
+        }
+
+        function deleteLayer(layerId) {
+            const layer = layers.find(l => l.id === layerId);
+            if (layer && layer.type === 'text' && selectedTextLayer === layer) {
+                document.getElementById('textControls').style.display = 'none';
+                selectedTextLayer = null;
+            }
+            layers = layers.filter(l => l.id !== layerId);
+            redrawCanvas();
+            updateLayersList();
+            if (editMode) renderEditOverlay();
+        }
+
+        function resetCanvas() {
+            if (confirm('Reset and start over?')) {
+                layers = [];
+                backgroundCanvas = null;
+                const canvas = document.getElementById('mainCanvas');
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                updateLayersList();
+                document.getElementById('editOverlay').innerHTML = '';
+            }
+        }
+
+        function downloadThumbnail() {
+            const canvas = document.getElementById('mainCanvas');
+            const title = document.getElementById('videoTitle').value.trim();
+            const platform = document.getElementById('platform').value;
+            
+            const cleanTitle = title.toLowerCase().replace(/[^a-z0-9]/g, '_');
+            const filename = `skygadgets_${cleanTitle}_${platform}.png`;
+            
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = url;
+                link.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            updateCanvasScale();
+            if (editMode) renderEditOverlay();
+        });
+    </script>
+</body>
+</html>
